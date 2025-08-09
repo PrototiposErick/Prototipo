@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GT-R R35 | GODZILLA REBORN - Ultimate Experience</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #e30613;
+            --accent-red: #ff0040;
+            --neon-blue: #00f5ff;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(20, 20, 30, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg), #1a1a1a, #0f0f23);
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #000, #1a1a2e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+
+        .loading-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-red), var(--neon-blue), var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: loadingPulse 2s infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 64, 0.3);
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 0, 64, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 64, 0.3);
+        }
+
+        /* Hero Section Enhanced */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 0, 64, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #000, #1a1a2e, #16213e);
+            overflow: hidden;
+        }
+
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%23ff0040" opacity="0.3"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="1" fill="%2300f5ff" opacity="0.3"><animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/></circle><circle cx="40" cy="70" r="1" fill="%23ffffff" opacity="0.2"><animate attributeName="opacity" values="0.2;0.8;0.2" dur="4s" repeatCount="indefinite"/></circle></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+
+        .hero-brand {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem;
+            letter-spacing: 8px;
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-red), #ffffff, var(--neon-blue), var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease-in-out infinite;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 50px rgba(255, 0, 64, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 300;
+            color: #ccc;
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: linear-gradient(45deg, var(--primary-red), var(--accent-red));
+            border: none;
+            color: white;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 0, 64, 0.4);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .cta-btn.secondary:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 15px 35px rgba(0, 245, 255, 0.4);
+        }
+
+        /* 3D Car Display */
+        .car-showcase {
+            position: absolute;
+            bottom: 5%;
+            right: -10%;
+            width: 700px;
+            height: 350px;
+            perspective: 1500px;
+        }
+
+        .car-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: carFloat 8s ease-in-out infinite;
+        }
+
+        .car-body {
+            width: 100%;
+            height: 80%;
+            background: linear-gradient(45deg, #2a2a2a, #4a4a4a, #666);
+            border-radius: 25px;
+            position: relative;
+            transform: rotateY(-25deg) rotateX(5deg);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .car-details {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-red);
+            backdrop-filter: blur(10px);
+        }
+
+        .car-year {
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .car-tagline {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        @keyframes carFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotateY(-25deg);
+            }
+            50% { 
+                transform: translateY(-30px) rotateY(-25deg);
+            }
+        }
+
+        /* Specs Section Enhanced */
+        .specs-section {
+            padding: 100px 20px;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(227, 6, 19, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #0f0f23, #1a1a2e, #16213e);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--primary-red), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-red), var(--neon-blue));
+            border-radius: 2px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .spec-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 0, 64, 0.2);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spec-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 64, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .spec-card:hover::before {
+            left: 100%;
+        }
+
+        .spec-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(255, 0, 64, 0.3);
+            border-color: var(--accent-red);
+        }
+
+        .spec-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-red), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .spec-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-label {
+            color: #ccc;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .performance-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .performance-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-red), var(--accent-red));
+            border-radius: 5px;
+            transition: width 2s ease;
+            animation: fillBar 3s ease-out;
+        }
+
+        @keyframes fillBar {
+            0% { width: 0%; }
+            100% { width: var(--fill-width); }
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f0f23);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 5px solid var(--primary-red);
+            transition: all 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: justify;
+            text-indent: 2rem;
+        }
+
+        /* Timeline Enhanced */
+        .timeline-section {
+            padding: 100px 20px;
+            background: 
+                radial-gradient(circle at 70% 80%, rgba(0, 245, 255, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #0f0f23, #1a1a2e);
+        }
+
+        .timeline-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-red), var(--neon-blue), var(--primary-red));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 0 40px;
+            border: 1px solid rgba(255, 0, 64, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-red);
+            box-shadow: 0 20px 50px rgba(255, 0, 64, 0.3);
+        }
+
+        .timeline-year {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        .timeline-title {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .timeline-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            padding: 80px 20px 40px;
+            border-top: 2px solid var(--primary-red);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary-red), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .footer-tagline {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 64, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 64, 0.4);
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 9999;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-red), var(--neon-blue));
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .car-showcase {
+                right: -30%;
+                width: 500px;
+                height: 250px;
+            }
+            
+            .timeline-line {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                flex-direction: column !important;
+                margin-left: 60px;
+            }
+            
+            .timeline-content {
+                margin: 0;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav {
+                top: 10px;
+                right: 10px;
+                flex-direction: column;
+            }
+
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-red), var(--neon-blue));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--accent-red), var(--primary-red));
+        }
+
+        .hidden {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">GT-R R35</div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#specs" class="nav-btn"><i class="fas fa-tachometer-alt"></i> Specs</a>
+        <a href="#content" class="nav-btn"><i class="fas fa-info-circle"></i> Info</a>
+        <a href="#timeline" class="nav-btn"><i class="fas fa-history"></i> Historia</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-particles"></div>
+        <div class="hero-content">
+            <div class="hero-brand">NISSAN</div>
+            <h1 class="hero-title">GT-R R35</h1>
+            <p class="hero-subtitle">GODZILLA REBORN</p>
+            <p class="hero-description">
+                El ícono de la velocidad y la precisión japonesa. Un superdeportivo que trasciende 
+                las pistas y las calles, consolidándose como una leyenda en el mundo automotriz.
+            </p>
+            <div class="cta-container">
+                <button class="cta-btn" onclick="scrollToSection('specs')">
+                    <i class="fas fa-rocket"></i> Explorar Potencia
+                </button>
+                <button class="cta-btn secondary" onclick="scrollToSection('content')">
+                    <i class="fas fa-info-circle"></i> Descubrir Más
+                </button>
+            </div>
+        </div>
+        <div class="car-showcase">
+            <div class="car-container">
+                <div class="car-body">
+                    <div class="car-details">
+                        <div class="car-year">R35 2024</div>
+                        <div class="car-tagline">
+                            La evolución perfecta<br>
+                            de una leyenda japonesa
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section class="specs-section" id="specs">
+        <div class="container">
+            <h2 class="section-title">Especificaciones Técnicas</h2>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <i class="fas fa-tachometer-alt spec-icon"></i>
+                    <div class="spec-value">570</div>
+                    <div class="spec-label">HP de Potencia</div>
+                    <div class="performance-bar">
+                        <div class="performance-fill" style="--fill-width: 95%"></div>
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-bolt spec-icon"></i>
+                    <div class="spec-value">2.7s</div>
+                    <div class="spec-label">0-100 km/h</div>
+                    <div class="performance-bar">
+                        <div class="performance-fill" style="--fill-width: 98%"></div>
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-gauge-high spec-icon"></i>
+                    <div class="spec-value">330</div>
+                    <div class="spec-label">km/h Máxima</div>
+                    <div class="performance-bar">
+                        <div class="performance-fill" style="--fill-width: 88%"></div>
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-cogs spec-icon"></i>
+                    <div class="spec-value">3.8L</div>
+                    <div class="spec-label">V6 Twin-Turbo</div>
+                    <div class="performance-bar">
+                        <div class="performance-fill" style="--fill-width: 92%"></div>
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-weight spec-icon"></i>
+                    <div class="spec-value">1740</div>
+                    <div class="spec-label">kg de Peso</div>
+                    <div class="performance-bar">
+                        <div class="performance-fill" style="--fill-width: 75%"></div>
+                    </div>
+                </div>
+                <div class="spec-card">
+                    <i class="fas fa-road spec-icon"></i>
+                    <div class="spec-value">AWD</div>
+                    <div class="spec-label">Tracción Integral</div>
+                    <div class="performance-bar">
+                        <div class="performance-fill" style="--fill-width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section class="content-section" id="content">
+        <div class="content-container">
+            <h2 class="section-title">La Leyenda del Asfalto</h2>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3><i class="fas fa-drafting-compass"></i> Diseño y Aerodinámica</h3>
+                    <p>
+                        El Nissan GT-R R35 es un superdeportivo que destaca no solo por su potencia, sino por su 
+                        diseño agresivo y aerodinámico. Cada línea y curva ha sido diseñada para maximizar el 
+                        rendimiento y la estabilidad a altas velocidades, ofreciendo una experiencia visual y 
+                        sensorial inigualable que combina la estética japonesa con la funcionalidad extrema.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-engine"></i> Motor y Rendimiento</h3>
+                    <p>
+                        Equipado con un motor V6 biturbo de 3.8 litros, el GT-R R35 entrega una potencia que puede 
+                        superar los 570 caballos de fuerza en sus versiones más avanzadas. Su sistema de tracción 
+                        total inteligente y transmisión de doble embrague aseguran aceleraciones explosivas y un 
+                        manejo preciso en cualquier condición, definiendo nuevos estándares en el segmento.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-microchip"></i> Innovación Tecnológica</h3>
+                    <p>
+                        Más allá de la potencia, el GT-R R35 incorpora tecnología de punta, como sistemas de 
+                        suspensión ajustable, control de estabilidad avanzado y un tablero digital personalizable. 
+                        Esto permite al conductor adaptar el auto según el estilo de manejo o las condiciones del 
+                        camino, haciendo que la experiencia sea tanto emocionante como segura.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-trophy"></i> Legado y Cultura</h3>
+                    <p>
+                        El GT-R R35 es un símbolo de la ingeniería japonesa y una leyenda en el mundo automotriz. 
+                        Su fama trasciende las pistas y las calles, apareciendo en videojuegos, películas y la 
+                        cultura popular, consolidándose como un ícono que combina velocidad, estilo y precisión. 
+                        "Godzilla" no es solo un apodo, es una promesa de dominación absoluta.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="content-container">
+            <h2 class="section-title">Evolución del Mito</h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2007</div>
+                        <h3 class="timeline-title">Nacimiento de la Leyenda</h3>
+                        <p class="timeline-description">
+                            El R35 debuta con 480 HP, revolucionando el mundo del automovilismo deportivo con su 
+                            tecnología avanzada y precio accesible. Nissan redefine lo que significa ser un supercar 
+                            japonés, estableciendo nuevos paradigmas en rendimiento y accesibilidad.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2011</div>
+                        <h3 class="timeline-title">Primera Gran Actualización</h3>
+                        <p class="timeline-description">
+                            Incremento a 530 HP, mejoras en aerodinámica y suspensión. El GT-R establece nuevos 
+                            récords en Nürburgring y se consolida como el "asesino de supercars", demostrando que 
+                            la ingeniería japonesa puede competir y superar a los europeos más exclusivos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2017</div>
+                        <h3 class="timeline-title">Renovación Premium</h3>
+                        <p class="timeline-description">
+                            Rediseño interior y exterior, potencia de 565 HP. El GT-R evoluciona manteniendo su 
+                            esencia salvaje pero añadiendo refinamiento y lujo. La bestia se vuelve más sofisticada 
+                            sin perder su ferocidad característica.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h3 class="timeline-title">Edición NISMO</h3>
+                        <p class="timeline-description">
+                            La versión más extrema con 600 HP y aerodinámica de competición. Nissan demuestra que 
+                            el R35 aún tiene mucho que ofrecer, llevando la experiencia de conducción a niveles 
+                            que desafían las leyes de la física.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <h3 class="timeline-title">Perfección Refinada</h3>
+                        <p class="timeline-description">
+                            Últimas mejoras antes del final de una era. El R35 alcanza su máximo potencial como 
+                            ícono automotriz con 570 HP refinados y tecnología de última generación. Una despedida 
+                            digna de una leyenda que marcó toda una generación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Stats -->
+    <section class="content-section">
+        <div class="content-container">
+            <h2 class="section-title">Dominio Absoluto</h2>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3><i class="fas fa-flag-checkered"></i> En Pista</h3>
+                    <p>
+                        El GT-R R35 ha dominado circuitos legendarios como Nürburgring, Suzuka y Fuji Speedway. 
+                        Sus tiempos de vuelta han humillado a supercars que cuestan tres veces más, demostrando 
+                        que la ingeniería inteligente supera al lujo vacío. Cada curva es una oportunidad para 
+                        demostrar su superioridad técnica.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-road"></i> En Calle</h3>
+                    <p>
+                        Paradójicamente civilizado para uso diario, el R35 puede transformarse de bestia salvaje 
+                        a compañero confiable con solo presionar un botón. Sus múltiples modos de conducción 
+                        permiten que Godzilla se adapte desde el tráfico urbano hasta las autopistas más 
+                        desafiantes del mundo.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-gamepad"></i> En la Cultura Pop</h3>
+                    <p>
+                        Desde Gran Turismo hasta Fast & Furious, el GT-R R35 ha conquistado pantallas y corazones. 
+                        Su presencia en videojuegos y películas ha inspirado a toda una generación de entusiastas, 
+                        convirtiéndolo en mucho más que un automóvil: es un símbolo de aspiración y poder.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h3><i class="fas fa-wrench"></i> Modificabilidad</h3>
+                    <p>
+                        La plataforma R35 es un lienzo en blanco para los preparadores más extremos. Con 
+                        modificaciones adecuadas, ejemplares han superado los 1000 HP, demostrando que la 
+                        arquitectura del GT-R es tan sólida como ambiciosa. Cada tuner ve en él el potencial 
+                        para crear algo único y devastador.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">GT-R R35</div>
+            <p class="footer-tagline">
+                GODZILLA NUNCA MUERE<br>
+                El Nissan GT-R R35 no es solo un automóvil, es una declaración. 
+                Una prueba de que la ingeniería japonesa puede crear monstruos hermosos 
+                que dominan tanto la pista como la calle, redefiniendo lo que significa ser legendario.
+            </p>
+            
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 GT-R R35 Ultimate Experience |Tecnico E-Castillo</p>
+                <p>Combinando lo mejor del diseño futurista con contenido informativo de calidad</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 1000);
+            }, 2000);
+        });
+
+        // Scroll Progress Indicator
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrolled / maxScroll) * 100;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+
+        // Smooth Scroll Functions
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Enhanced Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero-particles, .car-container');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.classList.contains('hero-particles') ? 0.5 : 0.3;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.spec-card, .content-card, .timeline-content, .performance-fill');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Enhanced 3D Card Effect
+        document.querySelectorAll('.spec-card, .content-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 8;
+                const rotateY = (centerX - x) / 8;
+                
+                card.style.transform = `
+                    translateY(-15px) 
+                    rotateX(${rotateX}deg) 
+                    rotateY(${rotateY}deg)
+                    scale3d(1.02, 1.02, 1.02)
+                `;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(-15px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
+        // Dynamic Background Effect
+        document.addEventListener('mousemove', (e) => {
+            const cursor = { x: e.clientX, y: e.clientY };
+            const hero = document.querySelector('.hero-section');
+            
+            if (hero) {
+                const rect = hero.getBoundingClientRect();
+                if (cursor.y >= rect.top && cursor.y <= rect.bottom) {
+                    const xPercent = (cursor.x / window.innerWidth) * 100;
+                    const yPercent = ((cursor.y - rect.top) / rect.height) * 100;
+                    
+                    hero.style.background = `
+                        radial-gradient(circle at ${xPercent}% ${yPercent}%, rgba(255, 0, 64, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at ${100-xPercent}% ${100-yPercent}%, rgba(0, 245, 255, 0.1) 0%, transparent 50%),
+                        linear-gradient(135deg, #000, #1a1a2e, #16213e)
+                    `;
+                }
+            }
+        });
+
+        // Performance Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.spec-value');
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                const isNumeric = !isNaN(target);
+                
+                if (isNumeric) {
+                    const increment = parseInt(target) / 100;
+                    let current = 0;
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= parseInt(target)) {
+                            counter.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            counter.textContent = Math.floor(current);
+                        }
+                    }, 20);
+                }
+            });
+        }
+
+        // Initialize counter animation on scroll
+        const specsSection = document.getElementById('specs');
+        const specsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    specsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        if (specsSection) {
+            specsObserver.observe(specsSection);
+        }
+
+        // Easter Egg: Konami Code
+        let konamiCode = [];
+        const sequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65]; // Up Up Down Down Left Right Left Right B A
+
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.keyCode);
+            konamiCode.splice(-sequence.length - 1, konamiCode.length - sequence.length);
+            
+            if (konamiCode.join('').includes(sequence.join(''))) {
+                // Activate secret GT-R mode
+                document.body.style.filter = 'hue-rotate(180deg) saturate(1.5)';
+                setTimeout(() => {
+                    document.body.style.filter = 'none';
+                }, 3000);
+                
+                // Show secret message
+                const message = document.createElement('div');
+                message.innerHTML = '🏎️ GODZILLA MODE ACTIVATED! 🏎️';
+                message.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: linear-gradient(45deg, #e30613, #00f5ff);
+                    color: white;
+                    padding: 20px 40px;
+                    border-radius: 15px;
+                    font-size: 1.5rem;
+                    font-weight: bold;
+                    z-index: 10000;
+                    animation: pulse 1s infinite;
+                `;
+                document.body.appendChild(message);
+                
+                setTimeout(() => {
+                    document.body.removeChild(message);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
